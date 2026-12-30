@@ -5,6 +5,108 @@
     "window": "通用近 7 天 2026-12-23..2026-12-30 · 医学影像新秀近 30 天",
     "generatedAt": "2026-12-30",
     "sections": {
+      "weeklyTop": [
+        {
+          "fullName": "fursonek/smooth",
+          "stars": 12151,
+          "language": "Rust",
+          "date": "创建 2026-12-24",
+          "url": "https://github.com/fursonek/smooth",
+          "desc": "Rust 编写的 Windows 11 顶部栏、主页面板、开始菜单与窗口切换器。",
+          "tag": "7天涨星 +12,151",
+          "tagType": "surge"
+        },
+        {
+          "fullName": "yetone/alma",
+          "stars": 8082,
+          "language": "Go",
+          "date": "创建 2026-12-24",
+          "url": "https://github.com/yetone/alma",
+          "desc": "跨平台 AI Agent Harness 与 herdr GUI 客户端，覆盖桌面与移动端。",
+          "tag": "7天涨星 +8,082",
+          "tagType": "surge"
+        },
+        {
+          "fullName": "anomalyco/bloodshot",
+          "stars": 6926,
+          "language": "C",
+          "date": "创建 2026-12-25",
+          "url": "https://github.com/anomalyco/bloodshot",
+          "desc": "用 Blood 语言编写的代码优先影视制作与渲染工作室。",
+          "tag": "7天涨星 +6,926",
+          "tagType": "surge"
+        },
+        {
+          "fullName": "context-dot-dev/blood-browser",
+          "stars": 4996,
+          "language": "JavaScript",
+          "date": "创建 2026-12-25",
+          "url": "https://github.com/context-dot-dev/blood-browser",
+          "desc": "单文件无头浏览器，集 HTML/Markdown 提取、截图、Playwright 与 MCP 于一体。",
+          "tag": "7天涨星 +4,996",
+          "tagType": "surge"
+        },
+        {
+          "fullName": "LiteLoaderCC/LiteloaderCC",
+          "stars": 3143,
+          "language": "JavaScript",
+          "date": "创建 2026-12-23",
+          "url": "https://github.com/LiteLoaderCC/LiteloaderCC",
+          "desc": "轻量简洁的 Claude Code 桌面端插件加载与扩展框架。",
+          "tag": "7天涨星 +3,143",
+          "tagType": "surge"
+        },
+        {
+          "fullName": "everettjf/PocketNT",
+          "stars": 2503,
+          "language": "C++",
+          "date": "创建 2026-12-26",
+          "url": "https://github.com/everettjf/PocketNT",
+          "desc": "无需虚拟机在安卓运行 Windows 程序的用户态 NT 内核（ARM64/x64/x86）。",
+          "tag": "7天涨星 +2,503",
+          "tagType": "surge"
+        },
+        {
+          "fullName": "zhinea/tinydroid",
+          "stars": 2421,
+          "language": "C",
+          "date": "创建 2026-12-28",
+          "url": "https://github.com/zhinea/tinydroid",
+          "desc": "仅占 50 MB 内存的单进程安卓 11 模拟器，无需虚拟机，支持桌面与浏览器。",
+          "tag": "7天涨星 +2,421",
+          "tagType": "surge"
+        },
+        {
+          "fullName": "andrew-babo/gflow4ai",
+          "stars": 2086,
+          "language": "TypeScript",
+          "date": "创建 2026-12-29",
+          "url": "https://github.com/andrew-babo/gflow4ai",
+          "desc": "免费开源桌面工作台，让主流 AI/MCP Agent 调用 Google Flow 生成图像与视频。",
+          "tag": "7天涨星 +2,086",
+          "tagType": "surge"
+        },
+        {
+          "fullName": "rysana-os/ftlc",
+          "stars": 2063,
+          "language": "C++",
+          "date": "创建 2026-12-25",
+          "url": "https://github.com/rysana-os/ftlc",
+          "desc": "轻量级自研 C / C++ 编译器（FTLC）。",
+          "tag": "7天涨星 +2,063",
+          "tagType": "surge"
+        },
+        {
+          "fullName": "brocketdesign/cat-cursor",
+          "stars": 1655,
+          "language": "Swift",
+          "date": "创建 2026-12-25",
+          "url": "https://github.com/brocketdesign/cat-cursor",
+          "desc": "将 macOS 鼠标指针替换为动态小猫、狐狸或兔子的趣味桌面工具。",
+          "tag": "7天涨星 +1,655",
+          "tagType": "surge"
+        }
+      ],
       "python": [
         {
           "fullName": "cihataykas/talktofit-3d-exercises",
