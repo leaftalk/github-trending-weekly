@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>每周 GitHub 热榜周报 · 2026-12-30</title>
+  <title>每周 GitHub 热榜周报</title>
   <style>
     :root {
       --bg-canvas: #F4F7FA;
@@ -84,8 +84,22 @@
       padding: 0 24px;
     }
 
+    /* Masthead + Date Selector */
     .masthead {
-      padding: 40px 0 28px;
+      padding: 36px 0 26px;
+    }
+
+    .masthead-grid {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .masthead-copy {
+      flex: 1 1 520px;
+      min-width: 0;
     }
 
     .eyebrow {
@@ -101,6 +115,8 @@
       font-size: 12px;
       font-weight: 500;
       box-shadow: var(--shadow-sm);
+      max-width: 100%;
+      flex-wrap: wrap;
     }
 
     .eyebrow-dot {
@@ -112,7 +128,7 @@
     }
 
     .masthead h1 {
-      margin: 16px 0 10px;
+      margin: 14px 0 8px;
       font-size: clamp(28px, 4vw, 38px);
       font-weight: 700;
       line-height: 1.2;
@@ -122,12 +138,137 @@
 
     .masthead-subtitle {
       margin: 0;
-      max-width: 760px;
-      font-size: 15px;
+      max-width: 680px;
+      font-size: 14.5px;
       line-height: 1.65;
       color: var(--ink-secondary);
     }
 
+    /* Date Switcher Card */
+    .date-switcher {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      flex: 0 0 auto;
+      min-width: 300px;
+    }
+
+    .date-switcher-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .date-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .date-label svg {
+      width: 14px;
+      height: 14px;
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    .date-position {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+    }
+
+    .date-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .date-nav-btn {
+      appearance: none;
+      width: 34px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-subtle);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .date-nav-btn:hover:not(:disabled) {
+      background: var(--python-bg);
+      border-color: var(--python-border);
+      color: var(--accent-primary);
+    }
+
+    .date-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .select-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 190px;
+    }
+
+    .date-select {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      height: 36px;
+      padding: 0 30px 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-subtle);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .date-select:hover {
+      border-color: var(--line-hover);
+    }
+
+    .date-select:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    /* Sticky Toolbar */
     .toolbar-wrap {
       position: sticky;
       top: 0;
@@ -241,9 +382,7 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .search-input::placeholder {
-      color: var(--ink-muted);
-    }
+    .search-input::placeholder { color: var(--ink-muted); }
 
     .search-input:focus {
       outline: none;
@@ -274,10 +413,9 @@
       color: var(--ink-primary);
     }
 
-    .search-clear[hidden] {
-      display: none;
-    }
+    .search-clear[hidden] { display: none; }
 
+    .date-nav-btn:focus-visible,
     .tab-btn:focus-visible,
     .search-clear:focus-visible,
     .empty-btn:focus-visible,
@@ -286,6 +424,7 @@
       outline-offset: 2px;
     }
 
+    /* Main Content */
     .main {
       padding: 32px 0 56px;
       display: flex;
@@ -305,6 +444,7 @@
       border: 1px solid var(--line-subtle);
       color: var(--ink-secondary);
       font-size: 13px;
+      flex-wrap: wrap;
     }
 
     .search-status strong {
@@ -635,6 +775,7 @@
     .tag-intersection { color: var(--highlight-fg); background: var(--highlight-bg); border-color: var(--highlight-border); }
     .tag-cross { color: var(--mcp-fg); background: var(--mcp-bg); border-color: var(--mcp-border); }
     .tag-medical { color: var(--medical-fg); background: var(--medical-bg); border-color: var(--medical-border); }
+    .tag-skill { color: var(--skill-fg); background: var(--skill-bg); border-color: var(--skill-border); }
 
     .empty-state {
       text-align: center;
@@ -687,7 +828,9 @@
 
     @media (max-width: 767px) {
       .container { padding: 0 16px; }
-      .masthead { padding: 28px 0 20px; }
+      .masthead { padding: 26px 0 18px; }
+      .masthead-grid { flex-direction: column; align-items: stretch; gap: 16px; }
+      .date-switcher { min-width: 0; width: 100%; }
       .toolbar { flex-direction: column; align-items: stretch; gap: 10px; }
       .tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
       .tab-btn { white-space: nowrap; flex-shrink: 0; }
@@ -699,7 +842,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .repo-card, .external-icon, .tab-btn, .repo-card::after { transition: none !important; }
+      .repo-card, .external-icon, .tab-btn, .date-nav-btn, .date-select, .repo-card::after { transition: none !important; }
       .repo-card:hover { transform: none; }
       .repo-card:hover .external-icon { transform: none; }
     }
@@ -708,14 +851,43 @@
 <body>
   <header class="masthead">
     <div class="container">
-      <div class="eyebrow">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        <span>2026-12-30 周报 · GitHub 官方 CLI 实时检索</span>
+      <div class="masthead-grid">
+        <div class="masthead-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span id="issueMetaText">正在加载榜单数据…</span>
+          </div>
+          <h1>每周 GitHub 热榜周报</h1>
+          <p class="masthead-subtitle">
+            历期内容汇总在同一页面，可通过右侧日期选择器自由切换。点击任意卡片直达 GitHub 原仓库。
+          </p>
+        </div>
+
+        <aside class="date-switcher" aria-label="切换周报日期">
+          <div class="date-switcher-head">
+            <span class="date-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>期数日期</span>
+            </span>
+            <span class="date-position" id="datePosition">—</span>
+          </div>
+          <div class="date-controls">
+            <button type="button" class="date-nav-btn" id="olderBtn" aria-label="查看更早一期" title="更早一期">‹</button>
+            <div class="select-wrap">
+              <select id="dateSelect" class="date-select" aria-label="选择周报日期"></select>
+              <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+            <button type="button" class="date-nav-btn" id="newerBtn" aria-label="查看更新一期" title="更新一期">›</button>
+          </div>
+        </aside>
       </div>
-      <h1>每周 GitHub 热榜周报</h1>
-      <p class="masthead-subtitle">
-        覆盖 Python、Agent、Agent Skill、MCP 与医学影像全方向（分割 / 配准 / 生成恢复 / 放疗剂量 / DICOM 数据处理），按 Star 降序排列，点击任意卡片直达 GitHub 原仓库。
-      </p>
     </div>
   </header>
 
@@ -747,92 +919,16 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>
-        数据采集时间：2026-12-30 10:02 CST（检索窗口：通用主题近 7 天 2026-12-23..2026-12-30，医学影像新秀近 30 天 2026-11-30..2026-12-30）。已过滤 0 Fork 疑似仿冒/刷星及无关噪音仓库。
+        数据来源：GitHub 官方 CLI（<code>gh</code>）实时检索，已过滤 0 Fork 疑似仿冒/刷星及无关噪音仓库。每期新数据通过 <code>data/issues.js</code> 自动追加，无需改动页面结构。
       </p>
-      <p>底部色条按对数比例表示 Star 量级</p>
+      <p>底部色条按当期 Star 对数比例表示量级</p>
     </div>
   </footer>
 
+  <script src="./data/issues.js"></script>
   <script>
     (function () {
       "use strict";
-
-      const REPO_DATA = {
-        python: [
-          { fullName: "cihataykas/talktofit-3d-exercises", stars: 1608, language: "Python", date: "创建 2026-12-23", url: "https://github.com/cihataykas/talktofit-3d-exercises", desc: "680 个 3D 人体健身动作演示库，配套 Web、iPhone 与 Android 播放器。" },
-          { fullName: "adaptyteam/paywall-expert", stars: 1271, language: "Python", date: "创建 2026-12-24", url: "https://github.com/adaptyteam/paywall-expert", desc: "面向付费墙与定价决策的 Claude Code Skill，结合财务数据给出上线或回滚建议。", tag: "跨 Python + Skill", tagType: "cross" },
-          { fullName: "Symbolia-Assurance/hybrid-cls-v2", stars: 1132, language: "Python", date: "创建 2026-12-25", url: "https://github.com/Symbolia-Assurance/hybrid-cls-v2", desc: "面向代码与语言模型的高效 KV-Cache 与 Fast-Weight Prefill 加速方案。" },
-          { fullName: "ashhart/HKV", stars: 811, language: "Python", date: "创建 2026-12-26", url: "https://github.com/ashhart/HKV", desc: "HorizonKV：大模型长上下文 KV 缓存管理与优化实现。" },
-          { fullName: "Keven-Crick/esp32-space-observatory", stars: 705, language: "Python", date: "创建 2026-12-25", url: "https://github.com/Keven-Crick/esp32-space-observatory", desc: "用低成本 ESP32-C6 + 贴片天线接收卫星信号，基于 ESP-SDR 实现多协议解码。" },
-          { fullName: "SandAI-org/MAGI-2", stars: 676, language: "Python", date: "创建 2026-12-28", url: "https://github.com/SandAI-org/MAGI-2", desc: "开源权重音视频生成模型 MAGI-2 推理代码，支持文生视频、图生视频与参考生成。" },
-          { fullName: "Abomination81/magic-scraper", stars: 626, language: "Python", date: "创建 2026-12-24", url: "https://github.com/Abomination81/magic-scraper", desc: "本地 Python 网页爬虫工具，从网页/API/文档提取 JSON 与 CSV，适合终端或 AI 助手调用。" },
-          { fullName: "houlong-xiong/Harmonic-Reasoning", stars: 553, language: "Python", date: "创建 2026-12-23", url: "https://github.com/houlong-xiong/Harmonic-Reasoning", desc: "异步连续时间滚动去噪框架，让 VLA 具身策略实现边思考边执行。" },
-          { fullName: "facebookresearch/stem-fission", stars: 541, language: "Python", date: "创建 2026-12-23", url: "https://github.com/facebookresearch/stem-fission", desc: "Meta 开源的高精度音频源分离模型，将歌曲分离为人声、贝斯、鼓点与其他乐器。" },
-          { fullName: "garycaogan/gary-hometown-3d", stars: 455, language: "Python", date: "创建 2026-12-24", url: "https://github.com/garycaogan/gary-hometown-3d", desc: "Blender 渲染 46 秒一镜到底三维场景源码，含 AI 视频转 3D 流程、导出 glTF 与云渲染指引。" }
-        ],
-        agent: [
-          { fullName: "yetone/alma", stars: 8063, language: "Go", date: "创建 2026-12-24", url: "https://github.com/yetone/alma", desc: "跨平台 AI Agent Harness 与 herdr GUI 客户端，覆盖 macOS/Windows/Linux/iOS/Android。" },
-          { fullName: "andrew-babo/gflow4ai", stars: 2074, language: "TypeScript", date: "创建 2026-12-29", url: "https://github.com/andrew-babo/gflow4ai", desc: "免费开源 Windows 工作室，让 Claude/ChatGPT/Cursor 通过 MCP 或 REST 驱动图像与视频生成。", tag: "跨 Agent + MCP", tagType: "cross" },
-          { fullName: "AliSharjeell/BUADive", stars: 1007, language: "Rust", date: "创建 2026-12-25", url: "https://github.com/AliSharjeell/BUADive", desc: "Rust 编写的超快计算机操控 Agent，支持执行途中随时语音打断与改指令。" },
-          { fullName: "sherwinvishesh/bungee", stars: 708, language: "TypeScript", date: "创建 2026-12-23", url: "https://github.com/sherwinvishesh/bungee", desc: "支持“回溯撤销”的开源桌面 Agent，一句话操作应用并可随时回到上一步。", tag: "跨 Agent + MCP", tagType: "cross" },
-          { fullName: "abedelez/assemblium", stars: 406, language: "Assembly", date: "创建 2026-12-27", url: "https://github.com/abedelez/assemblium", desc: "不到 1 MB 纯 x86-64 NASM 汇编编写的现代浏览器与 AI Agent 浏览器，内置 10 个 MCP 工具。", tag: "跨 Agent + MCP", tagType: "cross" },
-          { fullName: "HHAKOBIAN/claudus", stars: 309, language: "TypeScript", date: "创建 2026-12-28", url: "https://github.com/HHAKOBIAN/claudus", desc: "开源 Claude Code 桌面编辑器与 GUI，支持并行多 Agent、逐步审查与变更追踪。" },
-          { fullName: "Heman10x-NGU/llama.blood", stars: 276, language: "Python", date: "创建 2026-12-25", url: "https://github.com/Heman10x-NGU/llama.blood", desc: "针对共享前缀 Agent 加速的轻量推理 CLI（最高 3.92 倍），兼容 Metal/CUDA。" },
-          { fullName: "divergentlabsxyz/alderson", stars: 268, language: "Rust", date: "创建 2026-12-23", url: "https://github.com/divergentlabsxyz/alderson", desc: "自托管 Rust + ONNX 流式安全监控边车，覆盖 Envoy、CloudTrail、宿主与 AI Agent 遥测。" },
-          { fullName: "fastestdevalive/qotion", stars: 258, language: "TypeScript", date: "创建 2026-12-23", url: "https://github.com/fastestdevalive/qotion", desc: "自托管开源 Notion 替代品，支持数据库、实时协作并内置面向 AI Agent 的 MCP Server。", tag: "跨 Agent + MCP", tagType: "cross" },
-          { fullName: "skydivelight/SkydiveLight", stars: 238, language: "Python", date: "创建 2026-12-26", url: "https://github.com/skydivelight/SkydiveLight", desc: "全开源全双工实时音视频计算机操控 Agent 框架，支持持续推理与长时运行。" }
-        ],
-        skill: [
-          { fullName: "adaptyteam/paywall-expert", stars: 1271, language: "Python", date: "创建 2026-12-24", url: "https://github.com/adaptyteam/paywall-expert", desc: "面向付费墙与定价决策的 Claude Code Skill，结合财务数据给出上线或回滚建议。", tag: "跨 Python + Skill", tagType: "cross" },
-          { fullName: "farrashaykar/not-just-x", stars: 660, language: "JavaScript", date: "创建 2026-12-28", url: "https://github.com/farrashaykar/not-just-x", desc: "多语言（英/印尼/中）去 AI 腔与人性化改写 Skill，保留事实与原有人声风格。" },
-          { fullName: "Motionsites-AI/cinematic-scroll", stars: 510, language: "JavaScript", date: "创建 2026-12-25", url: "https://github.com/Motionsites-AI/cinematic-scroll", desc: "帮助 AI Agent 构建电影级滚动叙事网页的免费 Skill，内含滚动交互设计与提示词。" },
-          { fullName: "aimrdy/dotta-experiments", stars: 435, language: "JavaScript", date: "创建 2026-12-24", url: "https://github.com/aimrdy/dotta-experiments", desc: "Hi-bit 像素风 3D 渲染 Claude Code Skill，以锐利像素风呈现真实 3D 物体。" },
-          { fullName: "atharvamhaske/viral-hook-launch", stars: 426, language: "TypeScript", date: "创建 2026-12-23", url: "https://github.com/atharvamhaske/viral-hook-launch", desc: "输入网站链接即可自动读取 Logo、配色、字体与截图，生成 7 秒产品发布视频的 Skill。" },
-          { fullName: "Ajian-Motion/ajian-motion", stars: 386, language: "HTML", date: "创建 2026-12-24", url: "https://github.com/Ajian-Motion/ajian-motion", desc: "程序化人物动画与姿态重建工具包，附带离线查看器与 Codex Skill。" },
-          { fullName: "boraiks/illustrate", stars: 286, language: "Python", date: "创建 2026-12-23", url: "https://github.com/boraiks/illustrate", desc: "输入任意事物名称即可生成可交互原理剖视图的 Agent Skill。" },
-          { fullName: "justianbuilds/OpenPersonGS", stars: 278, language: "Python", date: "创建 2026-12-24", url: "https://github.com/justianbuilds/OpenPersonGS", desc: "单图转 3D 高斯溅射（3DGS）数字人管线，单卡 GPU 运行，内置 Agent Skill。" },
-          { fullName: "rileycx/better-microcopy", stars: 256, language: "Python", date: "创建 2026-12-29", url: "https://github.com/rileycx/better-microcopy", desc: "让编程 Agent 写出更清晰易懂按钮文案、弹窗提示与错误信息的 Skill。" },
-          { fullName: "Serion89/gamedev", stars: 245, language: "Python", date: "创建 2026-12-25", url: "https://github.com/Serion89/gamedev", desc: "打磨游戏画面、手感、音效与性能的 Claude Code Skill，已在 Godot/Unity 实测。" }
-        ],
-        mcp: [
-          { fullName: "context-dot-dev/blood-browser", stars: 4982, language: "JavaScript", date: "创建 2026-12-25", url: "https://github.com/context-dot-dev/blood-browser", desc: "无头浏览器，集 HTML/Markdown 提取、截图、Playwright/Puppeteer 与 MCP 于一体。" },
-          { fullName: "andrew-babo/gflow4ai", stars: 2074, language: "TypeScript", date: "创建 2026-12-29", url: "https://github.com/andrew-babo/gflow4ai", desc: "免费开源 Windows 工作室，让 Claude/ChatGPT/Cursor 通过 MCP 或 REST 驱动图像与视频生成。", tag: "跨 Agent + MCP", tagType: "cross" },
-          { fullName: "sherwinvishesh/bungee", stars: 708, language: "TypeScript", date: "创建 2026-12-23", url: "https://github.com/sherwinvishesh/bungee", desc: "支持“回溯撤销”的开源桌面 Agent，一句话操作应用并可随时回到上一步。", tag: "跨 Agent + MCP", tagType: "cross" },
-          { fullName: "abedelez/assemblium", stars: 406, language: "Assembly", date: "创建 2026-12-27", url: "https://github.com/abedelez/assemblium", desc: "不到 1 MB 纯 x86-64 NASM 汇编编写的现代浏览器与 AI Agent 浏览器，内置 10 个 MCP 工具。", tag: "跨 Agent + MCP", tagType: "cross" },
-          { fullName: "fastestdevalive/qotion", stars: 258, language: "TypeScript", date: "创建 2026-12-23", url: "https://github.com/fastestdevalive/qotion", desc: "自托管开源 Notion 替代品，支持数据库、实时协作并内置面向 AI Agent 的 MCP Server。", tag: "跨 Agent + MCP", tagType: "cross" },
-          { fullName: "EynaExp/reva", stars: 234, language: "JavaScript", date: "创建 2026-12-24", url: "https://github.com/EynaExp/reva", desc: "自托管逆向工程工作台，内置 AI 分析师、按文件隔离沙箱与完整 MCP 工具链。" },
-          { fullName: "LegoFighter/pixelart-studio-engine", stars: 213, language: "Rust", date: "创建 2026-12-25", url: "https://github.com/LegoFighter/pixelart-studio-engine", desc: "开源像素风游戏引擎：AI 通过 MCP 编写游戏逻辑，引擎负责运行并跨平台打包。" },
-          { fullName: "lusor-ai/phone-cli", stars: 197, language: "Rust", date: "创建 2026-12-25", url: "https://github.com/lusor-ai/phone-cli", desc: "通过命令行或 MCP 直接操控真实 iPhone（零 Xcode）与 Android 设备。" },
-          { fullName: "MIC-DKFZ/nninteractive-agent", stars: 117, language: "Python", date: "更新 2026-12-17", url: "https://github.com/MIC-DKFZ/nninteractive-agent", desc: "nnU-Net 团队出品，将 3D 交互医学分割封装为 Agent/MCP 工具，兼容 Claude Code/Codex。", tag: "全主题交集 · 医学+Agent+MCP", tagType: "intersection" },
-          { fullName: "alexprotom/rust-dicom-station", stars: 19, language: "Rust", date: "更新 2026-12-23", url: "https://github.com/alexprotom/rust-dicom-station", desc: "Rust 医学影像与放疗平台，覆盖 DICOM、配准、DVH、AI 分割并内置无头 MCP Server。", tag: "跨界 · 医学影像 + MCP", tagType: "intersection" }
-        ],
-        medicalNew: [
-          { fullName: "kathyliu579/CollaSpace", stars: 41, language: "Python", date: "创建 2026-12-12", url: "https://github.com/kathyliu579/CollaSpace", desc: "一致性空间协作的对比半监督医学影像分割算法，有效降低标注成本。", tag: "分割", tagType: "medical" },
-          { fullName: "cwdaniel/medvault", stars: 39, language: "Python", date: "创建 2026-12-09", url: "https://github.com/cwdaniel/medvault", desc: "本地隐私优先医学影像工作站：导入 CT/MRI/X 光 DICOM，支持 2D/3D 浏览与器官映射。", tag: "DICOM / 工作站", tagType: "medical" },
-          { fullName: "sannianx/GT-DQNet", stars: 34, language: "Python", date: "创建 2026-12-06", url: "https://github.com/sannianx/GT-DQNet", desc: "双分支编码器特征融合与动态查询学习的医学影像分割 PyTorch 官方实现。", tag: "分割", tagType: "medical" },
-          { fullName: "cipi666/MoDeFold", stars: 21, language: "", date: "创建 2026-12-18", url: "https://github.com/cipi666/MoDeFold", desc: "ICLR 2027 论文项目：模态与退化联合展开的通用医学影像恢复框架。", tag: "影像恢复 / 重建", tagType: "medical" },
-          { fullName: "Essam-Elkholy/zero-bin-edge", stars: 10, language: "Python", date: "创建 2026-12-07", url: "https://github.com/Essam-Elkholy/zero-bin-edge", desc: "无除法整数 Sobel-Otsu 边缘检测核心，面向 1-bit 医学影像压缩与数据处理。", tag: "数据处理 / 压缩", tagType: "medical" },
-          { fullName: "script-Yang/SegScale", stars: 8, language: "Python", date: "创建 2026-12-23", url: "https://github.com/script-Yang/SegScale", desc: "探索通用可泛化医学影像分割模型 Scaling Laws（缩放定律）的研究代码库。", tag: "分割", tagType: "medical" },
-          { fullName: "threebdev/3Bloodicom", stars: 8, language: "JavaScript", date: "创建 2026-12-28", url: "https://github.com/threebdev/3Bloodicom", desc: "面向 X 光、CT 与 MRI 的高速轻量 DICOM 解析库与浏览工具（仅限研究）。", tag: "DICOM 处理", tagType: "medical" },
-          { fullName: "Eldahrawi/Personal-DICOM-Viewer", stars: 6, language: "", date: "创建 2026-12-16", url: "https://github.com/Eldahrawi/Personal-DICOM-Viewer", desc: "免费 DICOM 影像查看器，支持 MPR 多平面重建、交互式 3D 体渲染与专业测量。", tag: "DICOM / 3D", tagType: "medical" },
-          { fullName: "CaiZongyuan/medical-spatial", stars: 5, language: "TypeScript", date: "创建 2026-12-15", url: "https://github.com/CaiZongyuan/medical-spatial", desc: "本地优先科研影像平台，支持 DICOM/NIfTI 2D/3D 浏览与分割编辑。", tag: "DICOM / NIfTI", tagType: "medical" },
-          { fullName: "vvuvv31/MYGO", stars: 4, language: "C++", date: "创建 2026-12-08", url: "https://github.com/vvuvv31/MYGO", desc: "基于 GPU 加速的粒子治疗蒙特卡洛放疗剂量计算框架（MYGO）。", tag: "放疗剂量计算", tagType: "medical" }
-        ],
-        medicalActive: [
-          { fullName: "MIC-DKFZ/nnUNet", stars: 9209, language: "Python", date: "更新 2026-12-28", url: "https://github.com/MIC-DKFZ/nnUNet", desc: "医学影像分割领域事实标准，自动配置数据预处理、网络架构与训练流程。", tag: "分割 · 标杆", tagType: "medical" },
-          { fullName: "Project-MONAI/MONAI", stars: 8943, language: "Python", date: "更新 2026-12-20", url: "https://github.com/Project-MONAI/MONAI", desc: "医疗影像深度学习开源基座，覆盖分割、配准、合成生成、预处理与临床部署。", tag: "全栈生态 · 标杆", tagType: "medical" },
-          { fullName: "OHIF/Viewers", stars: 4466, language: "TypeScript", date: "更新 2026-12-29", url: "https://github.com/OHIF/Viewers", desc: "零客户端 Web DICOM 影像查看器与肿瘤病灶追踪平台，支持可扩展插件架构。", tag: "DICOM 可视化", tagType: "medical" },
-          { fullName: "wasserth/TotalSegmentator", stars: 3282, language: "Python", date: "更新 2026-12-22", url: "https://github.com/wasserth/TotalSegmentator", desc: "开箱即用的 CT/MRI 全自动分割工具，一键分割 100+ 重要解剖结构。", tag: "分割 · 标杆", tagType: "medical" },
-          { fullName: "pydicom/pydicom", stars: 2256, language: "Python", date: "更新 2026-12-18", url: "https://github.com/pydicom/pydicom", desc: "Python 读写、修改 DICOM 医学影像文件的底层核心库。", tag: "DICOM 数据处理", tagType: "medical" },
-          { fullName: "ANTsX/ANTsPy", stars: 899, language: "Python", date: "更新 2026-12-21", url: "https://github.com/ANTsX/ANTsPy", desc: "高性能 Python 医学影像分析库，提供经典配准、分割与统计分析算法。", tag: "配准 / 分割", tagType: "medical" },
-          { fullName: "junyuchen245/TransMorph_Transformer_for_Medical_Image_Registration", stars: 640, language: "Python", date: "更新 2026-12-26", url: "https://github.com/junyuchen245/TransMorph_Transformer_for_Medical_Image_Registration", desc: "基于 Transformer 的无监督医学影像形变配准代表框架（PyTorch）。", tag: "影像配准", tagType: "medical" },
-          { fullName: "MIC-DKFZ/nnInteractive", stars: 561, language: "Python", date: "更新 2026-12-25", url: "https://github.com/MIC-DKFZ/nnInteractive", desc: "DKFZ 新一代 3D 交互式医学分割框架，支持点选、涂鸦、框选与套索提示。", tag: "交互式分割", tagType: "medical" },
-          { fullName: "pymedphys/pymedphys", stars: 374, language: "Python", date: "更新 2026-12-30", url: "https://github.com/pymedphys/pymedphys", desc: "社区驱动的 Python 医学物理与放疗开源标准库，覆盖剂量验证与质控。", tag: "放疗物理 / 剂量", tagType: "medical" },
-          { fullName: "MIC-DKFZ/VoxTell", stars: 300, language: "Python", date: "更新 2026-12-28", url: "https://github.com/MIC-DKFZ/VoxTell", desc: "DKFZ 出品的自由文本提示通用 3D 医学影像分割框架。", tag: "文本提示分割", tagType: "medical" },
-          { fullName: "MIC-DKFZ/nninteractive-agent", stars: 117, language: "Python", date: "更新 2026-12-17", url: "https://github.com/MIC-DKFZ/nninteractive-agent", desc: "nnU-Net 团队出品，将 3D 交互医学分割封装为 Agent/MCP 工具，一句话自动分割。", tag: "全主题交集 · 医学+Agent+MCP", tagType: "intersection" },
-          { fullName: "e0404/pyRadPlan", stars: 62, language: "Python", date: "更新 2026-12-29", url: "https://github.com/e0404/pyRadPlan", desc: "DKFZ 出品的 Python 放疗计划设计工具包，与 matRad 互通，支持剂量计算与优化。", tag: "放疗计划 / 剂量", tagType: "medical" }
-        ]
-      };
 
       const LANG_COLORS = {
         Python: "#3572A5",
@@ -841,28 +937,26 @@
         Go: "#00ADD8",
         Rust: "#DEA584",
         "C++": "#F34B7D",
+        "C / Python": "#555555",
         HTML: "#E34C26",
+        Markdown: "#083FA1",
+        Jupyter: "#DA5B0B",
+        Resource: "#64748B",
         Assembly: "#6E4C13"
       };
 
-      const TABS = [
-        { id: "all", label: "全部榜单", count: null },
-        { id: "python", label: "Python", count: REPO_DATA.python.length },
-        { id: "agent", label: "Agent", count: REPO_DATA.agent.length },
-        { id: "skill", label: "Agent Skill", count: REPO_DATA.skill.length },
-        { id: "mcp", label: "MCP", count: REPO_DATA.mcp.length },
-        { id: "medical", label: "医学影像", count: REPO_DATA.medicalNew.length + REPO_DATA.medicalActive.length }
-      ];
-
-      const MAX_STARS = 9209;
-      const MIN_LOG = Math.log10(4 + 1);
-      const MAX_LOG = Math.log10(MAX_STARS + 1);
-
+      const issues = Array.isArray(window.WEEKLY_ISSUES) ? window.WEEKLY_ISSUES : [];
       const appEl = document.getElementById("app");
       const tabGroup = document.getElementById("tabGroup");
       const searchInput = document.getElementById("searchInput");
       const searchClear = document.getElementById("searchClear");
+      const dateSelect = document.getElementById("dateSelect");
+      const olderBtn = document.getElementById("olderBtn");
+      const newerBtn = document.getElementById("newerBtn");
+      const datePosition = document.getElementById("datePosition");
+      const issueMetaText = document.getElementById("issueMetaText");
 
+      let activeIssueIdx = 0;
       let activeTab = "all";
       let searchQuery = "";
 
@@ -876,18 +970,74 @@
       }
 
       function formatStars(n) {
-        return n.toLocaleString("en-US");
+        return Number(n || 0).toLocaleString("en-US");
       }
 
-      function computeBarPct(stars) {
-        const val = Math.log10(stars + 1);
-        const pct = ((val - MIN_LOG) / (MAX_LOG - MIN_LOG)) * 88 + 12;
+      function getCurrentIssue() {
+        return issues[activeIssueIdx] || null;
+      }
+
+      function getSections(issue) {
+        const s = (issue && issue.sections) || {};
+        return {
+          python: Array.isArray(s.python) ? s.python : [],
+          agent: Array.isArray(s.agent) ? s.agent : [],
+          skill: Array.isArray(s.skill) ? s.skill : [],
+          mcp: Array.isArray(s.mcp) ? s.mcp : [],
+          medicalNew: Array.isArray(s.medicalNew) ? s.medicalNew : [],
+          medicalActive: Array.isArray(s.medicalActive) ? s.medicalActive : []
+        };
+      }
+
+      function getUniqueCount(sections) {
+        const seen = new Set();
+        Object.keys(sections).forEach(function (k) {
+          sections[k].forEach(function (r) {
+            if (r && r.fullName) seen.add(r.fullName);
+          });
+        });
+        return seen.size;
+      }
+
+      function getStarBounds(sections) {
+        let min = Infinity;
+        let max = 0;
+        Object.keys(sections).forEach(function (k) {
+          sections[k].forEach(function (r) {
+            const s = Number(r && r.stars) || 0;
+            if (s < min) min = s;
+            if (s > max) max = s;
+          });
+        });
+        if (!isFinite(min)) min = 0;
+        if (max <= min) max = min + 1;
+        return {
+          minLog: Math.log10(min + 1),
+          maxLog: Math.log10(max + 1)
+        };
+      }
+
+      function computeBarPct(stars, bounds) {
+        const val = Math.log10((Number(stars) || 0) + 1);
+        const denom = bounds.maxLog - bounds.minLog || 1;
+        const pct = ((val - bounds.minLog) / denom) * 88 + 12;
         return Math.max(10, Math.min(100, pct)).toFixed(1);
+      }
+
+      function getAvailableTabs(sections) {
+        const defs = [
+          { id: "python", label: "Python", count: sections.python.length },
+          { id: "agent", label: "Agent", count: sections.agent.length },
+          { id: "skill", label: "Agent Skill", count: sections.skill.length },
+          { id: "mcp", label: "MCP", count: sections.mcp.length },
+          { id: "medical", label: "医学影像", count: sections.medicalNew.length + sections.medicalActive.length }
+        ].filter(function (t) { return t.count > 0; });
+        return [{ id: "all", label: "全部榜单", count: null }].concat(defs);
       }
 
       function matchesQuery(repo, q) {
         if (!q) return true;
-        return [repo.fullName, repo.desc, repo.language || "", repo.date, repo.tag || ""]
+        return [repo.fullName, repo.desc, repo.language || "", repo.date || "", repo.tag || ""]
           .join(" ")
           .toLowerCase()
           .includes(q);
@@ -902,11 +1052,56 @@
         });
       }
 
-      function renderTabs() {
-        tabGroup.innerHTML = TABS.map(function (t) {
+      function syncUrl(issueId) {
+        try {
+          const url = new URL(window.location.href);
+          if (activeIssueIdx === 0) {
+            url.searchParams.delete("date");
+          } else {
+            url.searchParams.set("date", issueId);
+          }
+          window.history.replaceState(null, "", url.toString());
+        } catch (err) {
+          // Ignore on restricted file:// environments
+        }
+      }
+
+      function renderDateSelector() {
+        if (issues.length === 0) {
+          dateSelect.innerHTML = `<option value="">暂无可用数据</option>`;
+          dateSelect.disabled = true;
+          olderBtn.disabled = true;
+          newerBtn.disabled = true;
+          datePosition.textContent = "0 / 0";
+          issueMetaText.textContent = "未加载到周报数据";
+          return;
+        }
+
+        dateSelect.disabled = false;
+        dateSelect.innerHTML = issues.map(function (issue, idx) {
+          return `<option value="${escapeHtml(issue.id)}"${idx === activeIssueIdx ? " selected" : ""}>${escapeHtml(issue.label)}</option>`;
+        }).join("");
+
+        datePosition.textContent = (activeIssueIdx + 1) + " / " + issues.length;
+        olderBtn.disabled = activeIssueIdx >= issues.length - 1;
+        newerBtn.disabled = activeIssueIdx <= 0;
+
+        const current = getCurrentIssue();
+        const sections = getSections(current);
+        const uniqueTotal = getUniqueCount(sections);
+        const winText = current.window ? current.window + " · " : "";
+        issueMetaText.textContent = winText + uniqueTotal + " 个唯一项目";
+        document.title = "每周 GitHub 热榜周报 · " + current.id;
+      }
+
+      function renderTabs(tabs) {
+        if (!tabs.some(function (t) { return t.id === activeTab; })) {
+          activeTab = "all";
+        }
+        tabGroup.innerHTML = tabs.map(function (t) {
           const isActive = t.id === activeTab;
           return `
-            <button type="button" class="tab-btn" data-tab="${t.id}" aria-pressed="${isActive}">
+            <button type="button" class="tab-btn" data-tab="${escapeHtml(t.id)}" aria-pressed="${isActive}">
               ${t.id !== "all" ? `<span class="tab-dot" aria-hidden="true"></span>` : ""}
               <span>${escapeHtml(t.label)}</span>
               ${t.count !== null ? `<span class="tab-count">(${t.count})</span>` : ""}
@@ -917,27 +1112,28 @@
         Array.from(tabGroup.querySelectorAll(".tab-btn")).forEach(function (btn) {
           btn.addEventListener("click", function () {
             activeTab = btn.getAttribute("data-tab") || "all";
-            renderTabs();
             render();
           });
         });
       }
 
-      function renderCard(repo, topic, rankLabel, isBenchmark) {
-        const parts = repo.fullName.split("/");
-        const owner = escapeHtml(parts[0]);
+      function renderCard(repo, topic, rankLabel, isBenchmark, bounds) {
+        const parts = String(repo.fullName || "").split("/");
+        const owner = escapeHtml(parts[0] || "");
         const name = escapeHtml(parts.slice(1).join("/"));
         const isIntersection = repo.tagType === "intersection";
         const isTop3 = !isBenchmark && (rankLabel === "#1" || rankLabel === "#2" || rankLabel === "#3");
         const langColor = LANG_COLORS[repo.language] || "#64748B";
-        const barPct = computeBarPct(repo.stars);
+        const barPct = computeBarPct(repo.stars, bounds);
 
         const rankClasses = ["rank-badge"];
         if (isBenchmark) rankClasses.push("is-benchmark");
         else if (isTop3) rankClasses.push("is-top3");
 
+        const allowedTagTypes = { intersection: true, cross: true, medical: true, skill: true };
+        const safeTagType = allowedTagTypes[repo.tagType] ? repo.tagType : "cross";
         const tagHtml = repo.tag
-          ? `<span class="tag-pill tag-${escapeHtml(repo.tagType || "cross")}">${escapeHtml(repo.tag)}</span>`
+          ? `<span class="tag-pill tag-${safeTagType}">${escapeHtml(repo.tag)}</span>`
           : "";
 
         return `
@@ -979,7 +1175,7 @@
                     <span>${escapeHtml(repo.language)}</span>
                   </span>
                 ` : ""}
-                <span class="meta-date">${escapeHtml(repo.date)}</span>
+                <span class="meta-date">${escapeHtml(repo.date || "")}</span>
               </div>
               ${tagHtml}
             </div>
@@ -1002,44 +1198,66 @@
         `;
       }
 
-      function renderEmptyState(query) {
+      function renderEmptyState(title, desc, showBtn) {
         return `
           <section class="empty-state">
-            <h2 class="empty-title">未找到匹配「${escapeHtml(query)}」的项目</h2>
-            <p class="empty-desc">可以尝试更换关键词（如 python、agent、MCP、DICOM、配准、放疗），或清空筛选查看全部榜单。</p>
-            <button type="button" class="empty-btn" id="emptyResetBtn">清空搜索</button>
+            <h2 class="empty-title">${escapeHtml(title)}</h2>
+            <p class="empty-desc">${escapeHtml(desc)}</p>
+            ${showBtn ? `<button type="button" class="empty-btn" id="emptyResetBtn">清空搜索</button>` : ""}
           </section>
         `;
       }
 
       function render() {
+        const issue = getCurrentIssue();
+        if (!issue) {
+          renderDateSelector();
+          tabGroup.innerHTML = "";
+          appEl.innerHTML = renderEmptyState(
+            "未加载到周报数据",
+            "请确认 data/issues.js 与 index.html 位于同一目录，或重新运行 add_issue.py 生成数据。",
+            false
+          );
+          return;
+        }
+
+        const sections = getSections(issue);
+        const bounds = getStarBounds(sections);
+        const tabs = getAvailableTabs(sections);
+        renderDateSelector();
+        renderTabs(tabs);
+
         const q = searchQuery.trim().toLowerCase();
         if (q.length > 0) {
           let pool = [];
           const pushList = function (list, topic, isBenchmark) {
             list.forEach(function (repo, idx) {
               pool.push({
-                repo,
-                topic,
+                repo: repo,
+                topic: topic,
                 rankLabel: isBenchmark ? "活跃" : "#" + (idx + 1),
-                isBenchmark
+                isBenchmark: isBenchmark
               });
             });
           };
-          if (activeTab === "all" || activeTab === "python") pushList(REPO_DATA.python, "python", false);
-          if (activeTab === "all" || activeTab === "agent") pushList(REPO_DATA.agent, "agent", false);
-          if (activeTab === "all" || activeTab === "skill") pushList(REPO_DATA.skill, "skill", false);
-          if (activeTab === "all" || activeTab === "mcp") pushList(REPO_DATA.mcp, "mcp", false);
+          if ((activeTab === "all" || activeTab === "python") && sections.python.length) pushList(sections.python, "python", false);
+          if ((activeTab === "all" || activeTab === "agent") && sections.agent.length) pushList(sections.agent, "agent", false);
+          if ((activeTab === "all" || activeTab === "skill") && sections.skill.length) pushList(sections.skill, "skill", false);
+          if ((activeTab === "all" || activeTab === "mcp") && sections.mcp.length) pushList(sections.mcp, "mcp", false);
           if (activeTab === "all" || activeTab === "medical") {
-            pushList(REPO_DATA.medicalNew, "medical", false);
-            pushList(REPO_DATA.medicalActive, "medical", true);
+            if (sections.medicalNew.length) pushList(sections.medicalNew, "medical", false);
+            if (sections.medicalActive.length) pushList(sections.medicalActive, "medical", true);
           }
 
           let matched = pool.filter(function (entry) { return matchesQuery(entry.repo, q); });
           if (activeTab === "all") matched = dedupeList(matched);
 
           if (matched.length === 0) {
-            appEl.innerHTML = renderEmptyState(searchQuery.trim());
+            appEl.innerHTML = renderEmptyState(
+              "未找到匹配「" + searchQuery.trim() + "」的项目",
+              "可以尝试更换关键词（如 python、agent、MCP、DICOM、配准、放疗），或清空筛选查看当期全部榜单。",
+              true
+            );
             const resetBtn = document.getElementById("emptyResetBtn");
             if (resetBtn) resetBtn.addEventListener("click", clearSearch);
             return;
@@ -1047,13 +1265,13 @@
 
           appEl.innerHTML = `
             <div class="search-status">
-              <span>找到 <strong>${matched.length}</strong> 个匹配项目${activeTab === "all" ? "（已自动去重）" : ""}</span>
+              <span>在 ${escapeHtml(issue.label)} 中找到 <strong>${matched.length}</strong> 个匹配项目${activeTab === "all" ? "（已自动去重）" : ""}</span>
               <span>关键词：<strong>${escapeHtml(searchQuery.trim())}</strong></span>
             </div>
             <section class="topic-section">
               <div class="card-grid">
                 ${matched.map(function (entry) {
-                  return renderCard(entry.repo, entry.topic, entry.rankLabel, entry.isBenchmark);
+                  return renderCard(entry.repo, entry.topic, entry.rankLabel, entry.isBenchmark, bounds);
                 }).join("")}
               </div>
             </section>
@@ -1062,73 +1280,85 @@
         }
 
         let html = "";
-        if (activeTab === "all" || activeTab === "python") {
+        if ((activeTab === "all" || activeTab === "python") && sections.python.length) {
           html += `
             <section class="topic-section topic-python" id="section-python">
-              ${renderSectionHeader("Python 近 7 天新星", "2026-12-23..2026-12-30 新建高星 Python 仓库 · 按 Star 降序", REPO_DATA.python.length + " 个项目")}
+              ${renderSectionHeader("Python 热门新星", "按 Star 降序排列的 Python 高星仓库", sections.python.length + " 个项目")}
               <div class="card-grid">
-                ${REPO_DATA.python.map(function (r, i) { return renderCard(r, "python", "#" + (i + 1), false); }).join("")}
+                ${sections.python.map(function (r, i) { return renderCard(r, "python", "#" + (i + 1), false, bounds); }).join("")}
               </div>
             </section>
           `;
         }
-        if (activeTab === "all" || activeTab === "agent") {
+        if ((activeTab === "all" || activeTab === "agent") && sections.agent.length) {
           html += `
             <section class="topic-section topic-agent" id="section-agent">
-              ${renderSectionHeader("AI Agent 近 7 天新星", "Agent Harness、桌面操控 Agent 与多智能体工具 · 按 Star 降序", REPO_DATA.agent.length + " 个项目")}
+              ${renderSectionHeader("AI Agent 热门新星", "Agent Harness、桌面操控 Agent 与多智能体工具", sections.agent.length + " 个项目")}
               <div class="card-grid">
-                ${REPO_DATA.agent.map(function (r, i) { return renderCard(r, "agent", "#" + (i + 1), false); }).join("")}
+                ${sections.agent.map(function (r, i) { return renderCard(r, "agent", "#" + (i + 1), false, bounds); }).join("")}
               </div>
             </section>
           `;
         }
-        if (activeTab === "all" || activeTab === "skill") {
+        if ((activeTab === "all" || activeTab === "skill") && sections.skill.length) {
           html += `
             <section class="topic-section topic-skill" id="section-skill">
-              ${renderSectionHeader("Agent Skill 近 7 天新星", "Claude Code / Codex / Cursor 等平台实用 Agent Skills · 按 Star 降序", REPO_DATA.skill.length + " 个项目")}
+              ${renderSectionHeader("Agent Skill 热门项目", "Claude Code / Codex / Cursor 等平台实用 Agent Skills", sections.skill.length + " 个项目")}
               <div class="card-grid">
-                ${REPO_DATA.skill.map(function (r, i) { return renderCard(r, "skill", "#" + (i + 1), false); }).join("")}
+                ${sections.skill.map(function (r, i) { return renderCard(r, "skill", "#" + (i + 1), false, bounds); }).join("")}
               </div>
             </section>
           `;
         }
-        if (activeTab === "all" || activeTab === "mcp") {
+        if ((activeTab === "all" || activeTab === "mcp") && sections.mcp.length) {
           html += `
             <section class="topic-section topic-mcp" id="section-mcp">
-              ${renderSectionHeader("MCP（Model Context Protocol）", "近 7 天新建热门 MCP 工具 + 医学影像跨界 MCP 项目", REPO_DATA.mcp.length + " 个项目")}
+              ${renderSectionHeader("MCP（Model Context Protocol）", "热门 MCP 工具服务与跨界 MCP 集成项目", sections.mcp.length + " 个项目")}
               <div class="card-grid">
-                ${REPO_DATA.mcp.map(function (r, i) { return renderCard(r, "mcp", "#" + (i + 1), false); }).join("")}
+                ${sections.mcp.map(function (r, i) { return renderCard(r, "mcp", "#" + (i + 1), false, bounds); }).join("")}
               </div>
             </section>
           `;
         }
-        if (activeTab === "all" || activeTab === "medical") {
-          const totalMed = REPO_DATA.medicalNew.length + REPO_DATA.medicalActive.length;
+        const totalMed = sections.medicalNew.length + sections.medicalActive.length;
+        if ((activeTab === "all" || activeTab === "medical") && totalMed > 0) {
           html += `
             <section class="topic-section topic-medical" id="section-medical">
               ${renderSectionHeader("医学影像全方向", "覆盖分割、配准、影像恢复重建、放疗剂量预测与 DICOM/NIfTI 数据处理", totalMed + " 个项目")}
-              <div class="subsection">
-                <div class="subsection-header">
-                  <h3 class="subsection-title">近 30 天新建高星与研究新秀</h3>
-                  <span class="subsection-count">${REPO_DATA.medicalNew.length} 项</span>
+              ${sections.medicalNew.length ? `
+                <div class="subsection">
+                  <div class="subsection-header">
+                    <h3 class="subsection-title">新建高星与研究新秀</h3>
+                    <span class="subsection-count">${sections.medicalNew.length} 项</span>
+                  </div>
+                  <div class="card-grid">
+                    ${sections.medicalNew.map(function (r, i) { return renderCard(r, "medical", "#" + (i + 1), false, bounds); }).join("")}
+                  </div>
                 </div>
-                <div class="card-grid">
-                  ${REPO_DATA.medicalNew.map(function (r, i) { return renderCard(r, "medical", "#" + (i + 1), false); }).join("")}
+              ` : ""}
+              ${sections.medicalActive.length ? `
+                <div class="subsection">
+                  <div class="subsection-header">
+                    <h3 class="subsection-title">持续活跃头部框架与细分标杆</h3>
+                    <span class="subsection-count">${sections.medicalActive.length} 项</span>
+                  </div>
+                  <div class="card-grid">
+                    ${sections.medicalActive.map(function (r) { return renderCard(r, "medical", "活跃", true, bounds); }).join("")}
+                  </div>
                 </div>
-              </div>
-              <div class="subsection">
-                <div class="subsection-header">
-                  <h3 class="subsection-title">近期持续活跃头部框架与细分标杆</h3>
-                  <span class="subsection-count">${REPO_DATA.medicalActive.length} 项</span>
-                </div>
-                <div class="card-grid">
-                  ${REPO_DATA.medicalActive.map(function (r) { return renderCard(r, "medical", "活跃", true); }).join("")}
-                </div>
-              </div>
+              ` : ""}
             </section>
           `;
         }
+
         appEl.innerHTML = html;
+      }
+
+      function selectIssueByIndex(idx) {
+        if (idx < 0 || idx >= issues.length) return;
+        activeIssueIdx = idx;
+        syncUrl(issues[idx].id);
+        render();
       }
 
       function clearSearch() {
@@ -1139,6 +1369,34 @@
         searchInput.focus();
       }
 
+      function initFromUrl() {
+        if (issues.length === 0) return;
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const dateParam = params.get("date");
+          if (dateParam) {
+            const foundIdx = issues.findIndex(function (it) { return it.id === dateParam; });
+            if (foundIdx !== -1) activeIssueIdx = foundIdx;
+          }
+        } catch (err) {
+          // Ignore malformed URLs
+        }
+      }
+
+      dateSelect.addEventListener("change", function () {
+        const selectedId = dateSelect.value;
+        const foundIdx = issues.findIndex(function (it) { return it.id === selectedId; });
+        if (foundIdx !== -1) selectIssueByIndex(foundIdx);
+      });
+
+      olderBtn.addEventListener("click", function () {
+        selectIssueByIndex(activeIssueIdx + 1);
+      });
+
+      newerBtn.addEventListener("click", function () {
+        selectIssueByIndex(activeIssueIdx - 1);
+      });
+
       searchInput.addEventListener("input", function () {
         searchQuery = searchInput.value;
         searchClear.hidden = searchQuery.length === 0;
@@ -1147,7 +1405,7 @@
 
       searchClear.addEventListener("click", clearSearch);
 
-      renderTabs();
+      initFromUrl();
       render();
     })();
   </script>
