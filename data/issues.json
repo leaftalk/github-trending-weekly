@@ -107,6 +107,108 @@
           "tagType": "surge"
         }
       ],
+      "aiTop": [
+        {
+          "fullName": "yetone/alma",
+          "stars": 8083,
+          "language": "Go",
+          "date": "创建 2026-12-24",
+          "url": "https://github.com/yetone/alma",
+          "desc": "跨平台 AI Agent Harness 与 herdr GUI 客户端，覆盖 macOS/Windows/Linux/iOS/Android。",
+          "tag": "AI 7天涨星 +8,083",
+          "tagType": "ai"
+        },
+        {
+          "fullName": "context-dot-dev/blood-browser",
+          "stars": 4996,
+          "language": "JavaScript",
+          "date": "创建 2026-12-25",
+          "url": "https://github.com/context-dot-dev/blood-browser",
+          "desc": "单文件 AI/自动化无头浏览器，集 HTML/Markdown 提取、截图、Playwright 与 MCP 于一体。",
+          "tag": "AI 7天涨星 +4,996",
+          "tagType": "ai"
+        },
+        {
+          "fullName": "LiteLoaderCC/LiteloaderCC",
+          "stars": 3147,
+          "language": "JavaScript",
+          "date": "创建 2026-12-23",
+          "url": "https://github.com/LiteLoaderCC/LiteloaderCC",
+          "desc": "轻量简洁的 Claude Code 桌面端插件加载与扩展框架。",
+          "tag": "AI 7天涨星 +3,147",
+          "tagType": "ai"
+        },
+        {
+          "fullName": "andrew-babo/gflow4ai",
+          "stars": 2086,
+          "language": "TypeScript",
+          "date": "创建 2026-12-29",
+          "url": "https://github.com/andrew-babo/gflow4ai",
+          "desc": "开源桌面工作台，让 Claude/ChatGPT/Cursor 及 MCP Agent 调用 Google Flow 生成图像与视频。",
+          "tag": "AI 7天涨星 +2,086",
+          "tagType": "ai"
+        },
+        {
+          "fullName": "adaptyteam/paywall-expert",
+          "stars": 1271,
+          "language": "Python",
+          "date": "创建 2026-12-24",
+          "url": "https://github.com/adaptyteam/paywall-expert",
+          "desc": "面向付费墙与定价决策的 Claude Code Skill，结合财务指标给出上线或回滚建议。",
+          "tag": "AI 7天涨星 +1,271",
+          "tagType": "ai"
+        },
+        {
+          "fullName": "AgentlyLabs/OpenFactory",
+          "stars": 1195,
+          "language": "JavaScript",
+          "date": "创建 2026-12-24",
+          "url": "https://github.com/AgentlyLabs/OpenFactory",
+          "desc": "开源多模型 AI 工厂标准：在单终端串联 Claude Code、Codex、Grok 协同开发与审查。",
+          "tag": "AI 7天涨星 +1,195",
+          "tagType": "ai"
+        },
+        {
+          "fullName": "Symbolia-Assurance/hybrid-cls-v2",
+          "stars": 1132,
+          "language": "Python",
+          "date": "创建 2026-12-25",
+          "url": "https://github.com/Symbolia-Assurance/hybrid-cls-v2",
+          "desc": "面向代码与大语言模型的高效 KV-Cache 与 Fast-Weight Prefill 推理加速方案。",
+          "tag": "AI 7天涨星 +1,132",
+          "tagType": "ai"
+        },
+        {
+          "fullName": "AliSharjeell/BUADive",
+          "stars": 1004,
+          "language": "Rust",
+          "date": "创建 2026-12-25",
+          "url": "https://github.com/AliSharjeell/BUADive",
+          "desc": "Rust 编写的超快计算机操控 AI Agent，支持执行途中随时语音打断与改指令。",
+          "tag": "AI 7天涨星 +1,004",
+          "tagType": "ai"
+        },
+        {
+          "fullName": "ashhart/HKV",
+          "stars": 811,
+          "language": "Python",
+          "date": "创建 2026-12-26",
+          "url": "https://github.com/ashhart/HKV",
+          "desc": "HorizonKV：大模型长上下文 KV 缓存管理与显存优化实现。",
+          "tag": "AI 7天涨星 +811",
+          "tagType": "ai"
+        },
+        {
+          "fullName": "sherwinvishesh/bungee",
+          "stars": 708,
+          "language": "TypeScript",
+          "date": "创建 2026-12-23",
+          "url": "https://github.com/sherwinvishesh/bungee",
+          "desc": "支持“回溯撤销”的开源桌面 AI Agent，一句话操作应用并可随时回到上一步。",
+          "tag": "AI 7天涨星 +708",
+          "tagType": "ai"
+        }
+      ],
       "python": [
         {
           "fullName": "cihataykas/talktofit-3d-exercises",
