@@ -24,6 +24,10 @@
       --surge-bg: #FFF1F2;
       --surge-border: #FECDD3;
 
+      --ai-fg: #9333EA;
+      --ai-bg: #FAF5FF;
+      --ai-border: #E9D5FF;
+
       --agent-fg: #D97706;
       --agent-bg: #FFFBEB;
       --agent-border: #FDE68A;
@@ -332,6 +336,7 @@
     }
 
     .tab-btn[data-tab="weeklyTop"][aria-pressed="true"] .tab-dot { background: var(--surge-fg); }
+    .tab-btn[data-tab="aiTop"][aria-pressed="true"] .tab-dot { background: var(--ai-fg); }
     .tab-btn[data-tab="python"][aria-pressed="true"] .tab-dot { background: var(--python-fg); }
     .tab-btn[data-tab="agent"][aria-pressed="true"] .tab-dot { background: var(--agent-fg); }
     .tab-btn[data-tab="skill"][aria-pressed="true"] .tab-dot { background: var(--skill-fg); }
@@ -488,6 +493,7 @@
     }
 
     .topic-weeklyTop .section-dot { background: var(--surge-fg); box-shadow: 0 0 0 4px var(--surge-bg); }
+    .topic-aiTop .section-dot { background: var(--ai-fg); box-shadow: 0 0 0 4px var(--ai-bg); }
     .topic-python .section-dot { background: var(--python-fg); box-shadow: 0 0 0 4px var(--python-bg); }
     .topic-agent .section-dot { background: var(--agent-fg); box-shadow: 0 0 0 4px var(--agent-bg); }
     .topic-skill .section-dot { background: var(--skill-fg); box-shadow: 0 0 0 4px var(--skill-bg); }
@@ -614,6 +620,7 @@
     }
 
     .repo-card[data-topic="weeklyTop"] { --topic-color: var(--surge-fg); }
+    .repo-card[data-topic="aiTop"] { --topic-color: var(--ai-fg); }
     .repo-card[data-topic="python"] { --topic-color: var(--python-fg); }
     .repo-card[data-topic="agent"] { --topic-color: var(--agent-fg); }
     .repo-card[data-topic="skill"] { --topic-color: var(--skill-fg); }
@@ -784,6 +791,7 @@
     .tag-medical { color: var(--medical-fg); background: var(--medical-bg); border-color: var(--medical-border); }
     .tag-skill { color: var(--skill-fg); background: var(--skill-bg); border-color: var(--skill-border); }
     .tag-surge { color: var(--surge-fg); background: var(--surge-bg); border-color: var(--surge-border); }
+    .tag-ai { color: var(--ai-fg); background: var(--ai-bg); border-color: var(--ai-border); }
 
     .empty-state {
       text-align: center;
@@ -992,6 +1000,7 @@
         const s = (issue && issue.sections) || {};
         return {
           weeklyTop: Array.isArray(s.weeklyTop) ? s.weeklyTop : [],
+          aiTop: Array.isArray(s.aiTop) ? s.aiTop : [],
           python: Array.isArray(s.python) ? s.python : [],
           agent: Array.isArray(s.agent) ? s.agent : [],
           skill: Array.isArray(s.skill) ? s.skill : [],
@@ -1039,6 +1048,7 @@
       function getAvailableTabs(sections) {
         const defs = [
           { id: "weeklyTop", label: "每周涨星最多", count: sections.weeklyTop.length },
+          { id: "aiTop", label: "AI 涨星最多", count: sections.aiTop.length },
           { id: "python", label: "Python", count: sections.python.length },
           { id: "agent", label: "Agent", count: sections.agent.length },
           { id: "skill", label: "Agent Skill", count: sections.skill.length },
@@ -1143,7 +1153,7 @@
         if (isBenchmark) rankClasses.push("is-benchmark");
         else if (isTop3) rankClasses.push("is-top3");
 
-        const allowedTagTypes = { intersection: true, cross: true, medical: true, skill: true, surge: true };
+        const allowedTagTypes = { intersection: true, cross: true, medical: true, skill: true, surge: true, ai: true };
         const safeTagType = allowedTagTypes[repo.tagType] ? repo.tagType : "cross";
         const tagHtml = repo.tag
           ? `<span class="tag-pill tag-${safeTagType}">${escapeHtml(repo.tag)}</span>`
@@ -1254,6 +1264,7 @@
             });
           };
           if ((activeTab === "all" || activeTab === "weeklyTop") && sections.weeklyTop.length) pushList(sections.weeklyTop, "weeklyTop", false);
+          if ((activeTab === "all" || activeTab === "aiTop") && sections.aiTop.length) pushList(sections.aiTop, "aiTop", false);
           if ((activeTab === "all" || activeTab === "python") && sections.python.length) pushList(sections.python, "python", false);
           if ((activeTab === "all" || activeTab === "agent") && sections.agent.length) pushList(sections.agent, "agent", false);
           if ((activeTab === "all" || activeTab === "skill") && sections.skill.length) pushList(sections.skill, "skill", false);
@@ -1300,6 +1311,16 @@
               ${renderSectionHeader("每周涨星最多 Top 10", "全语言近 7 天新建涨星最快的 GitHub 项目 · 按本周净增 Star 降序", sections.weeklyTop.length + " 个项目")}
               <div class="card-grid">
                 ${sections.weeklyTop.map(function (r, i) { return renderCard(r, "weeklyTop", "#" + (i + 1), false, bounds); }).join("")}
+              </div>
+            </section>
+          `;
+        }
+        if ((activeTab === "all" || activeTab === "aiTop") && sections.aiTop.length) {
+          html += `
+            <section class="topic-section topic-aiTop" id="section-aiTop">
+              ${renderSectionHeader("AI 项目每周涨星最多 Top 10", "全语言近 7 天新建涨星最快的 AI 相关项目（大模型、Agent、推理、AI 编程与工具）· 按本周净增 Star 降序", sections.aiTop.length + " 个项目")}
+              <div class="card-grid">
+                ${sections.aiTop.map(function (r, i) { return renderCard(r, "aiTop", "#" + (i + 1), false, bounds); }).join("")}
               </div>
             </section>
           `;
