@@ -961,7 +961,12 @@
         Markdown: "#083FA1",
         Jupyter: "#DA5B0B",
         Resource: "#64748B",
-        Assembly: "#6E4C13"
+        Assembly: "#6E4C13",
+        Shell: "#89E051",
+        "Objective-C": "#438EFF",
+        "C#": "#178600",
+        Vue: "#41B883",
+        Cuda: "#3A4E3A"
       };
 
       const issues = Array.isArray(window.WEEKLY_ISSUES) ? window.WEEKLY_ISSUES : [];
@@ -1308,7 +1313,7 @@
         if ((activeTab === "all" || activeTab === "weeklyTop") && sections.weeklyTop.length) {
           html += `
             <section class="topic-section topic-weeklyTop" id="section-weeklyTop">
-              ${renderSectionHeader("每周涨星最多 Top 10", "全语言近 7 天新建涨星最快的 GitHub 项目 · 按本周净增 Star 降序", sections.weeklyTop.length + " 个项目")}
+              ${renderSectionHeader("每周涨星最多 Top " + sections.weeklyTop.length, "全语言近 7 天新建涨星最快的 GitHub 项目 · 按本周净增 Star 降序", sections.weeklyTop.length + " 个项目")}
               <div class="card-grid">
                 ${sections.weeklyTop.map(function (r, i) { return renderCard(r, "weeklyTop", "#" + (i + 1), false, bounds); }).join("")}
               </div>
@@ -1318,7 +1323,7 @@
         if ((activeTab === "all" || activeTab === "aiTop") && sections.aiTop.length) {
           html += `
             <section class="topic-section topic-aiTop" id="section-aiTop">
-              ${renderSectionHeader("AI 项目每周涨星最多 Top 10", "全语言近 7 天新建涨星最快的 AI 相关项目（大模型、Agent、推理、AI 编程与工具）· 按本周净增 Star 降序", sections.aiTop.length + " 个项目")}
+              ${renderSectionHeader("AI 项目每周涨星最多 Top " + sections.aiTop.length, "全语言近 7 天新建涨星最快的 AI 相关项目（大模型、Agent、推理、AI 编程与工具）· 按本周净增 Star 降序", sections.aiTop.length + " 个项目")}
               <div class="card-grid">
                 ${sections.aiTop.map(function (r, i) { return renderCard(r, "aiTop", "#" + (i + 1), false, bounds); }).join("")}
               </div>
